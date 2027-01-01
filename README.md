@@ -37,8 +37,30 @@ A quest can repeat daily or weekly. Completing it creates the next one, and it c
 
 A streak counts consecutive days with at least one completed quest, using your time zone. Achievements pay bonus XP to the player, not to an attribute; they are defined in `backend/src/game/achievements.js`.
 
+## Deployment
+
+One [Render](https://render.com) web service serves both the API and the built web app.
+
+| Setting | Value |
+|---|---|
+| Build command | `npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev && npm run build` |
+| Start command | `npm start --prefix backend` |
+| Health check path | `/api/health` |
+
+Set these environment variables in Render:
+
+- `NODE_ENV`: `production`
+- `MONGODB_URI`: the Atlas connection string
+- `JWT_SECRET`: a long random value, different from your local one
+
+Then add the service's outbound address ranges (**Connect > Outbound** in Render) under Network Access in Atlas. `.node-version` sets the Node version.
+
+In production, login and registration are rate limited per client address.
+
+A free service sleeps after 15 idle minutes and takes about a minute to wake.
+
 ## Status
 
 Working: accounts, quests with optional due dates and daily or weekly repeats, XP and levels, five attributes, XP history, dashboard, settings, daily streaks, achievements with unlock notifications.
 
-Not built yet: richer level-up animations, deployment.
+Not built yet: richer level-up animations, password reset, account deletion.

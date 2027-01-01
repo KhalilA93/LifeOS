@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { ATTRIBUTES } from '../game/constants.js';
 import { endSession, startSession } from '../middleware/auth.js';
 import { HttpError } from '../middleware/errors.js';
+import { loginLimiter, registerLimiter } from '../middleware/rateLimit.js';
 import { parse } from '../middleware/validate.js';
 import Skill from '../models/Skill.js';
 import User from '../models/User.js';
@@ -14,7 +15,7 @@ const router = Router();
 // Compared against when no account exists, so both failures take similar time.
 const DUMMY_HASH = bcrypt.hashSync('no-such-user', 12);
 
-router.post('/register', async (req, res) => {
+router.post('/register', registerLimiter, async (req, res) => {
   const { password, ...fields } = parse(registerSchema, req.body);
   const passwordHash = await bcrypt.hash(password, 12);
 
@@ -37,7 +38,7 @@ router.post('/register', async (req, res) => {
   res.status(201).json({ user: serializeUser(user) });
 });
 
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimiter, async (req, res) => {
   const { email, password } = parse(loginSchema, req.body);
   const user = await User.findOne({ email }).select('+passwordHash');
   const matches = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
