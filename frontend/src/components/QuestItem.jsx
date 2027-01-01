@@ -11,7 +11,8 @@ export default function QuestItem({ quest, onEdit }) {
   const complete = useApiMutation(async () => {
     const previousLevel = queryClient.getQueryData(['me'])?.level;
     const result = await api(`/quests/${quest.id}/complete`, { method: 'POST' });
-    notify(completionMessages(result, previousLevel));
+    const leveled = previousLevel && result.user.level > previousLevel;
+    notify(completionMessages(result, previousLevel), leveled ? result.user.level : null);
     return result;
   });
   const remove = useApiMutation(() => api(`/quests/${quest.id}`, { method: 'DELETE' }));
@@ -27,12 +28,12 @@ export default function QuestItem({ quest, onEdit }) {
   }
 
   return (
-    <li className="card">
+    <li className={`card ${quest.difficulty === 'epic' && !done ? 'card-glow' : ''}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className={`font-medium break-words ${done ? 'text-slate-400 line-through' : ''}`}>{quest.title}</p>
-          {quest.description && <p className="text-sm break-words text-slate-400">{quest.description}</p>}
-          <p className="mt-1 text-xs text-slate-400">
+          <p className={`font-display font-semibold break-words ${done ? 'struck text-bone-500 line-through decoration-blood-500 decoration-2' : ''}`}>{quest.title}</p>
+          {quest.description && <p className="text-sm break-words text-bone-500">{quest.description}</p>}
+          <p className="mt-1 text-sm text-bone-500">
             {quest.attribute} · {quest.difficulty} · {quest.xpReward} XP
             {quest.dueDate && ` · due ${quest.dueDate}`}
             {repeats && ` · repeats ${quest.recurrence}`}

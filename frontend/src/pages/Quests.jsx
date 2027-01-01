@@ -41,7 +41,7 @@ export default function Quests() {
       />
 
       <div className="flex flex-wrap gap-3">
-        <label className="text-sm">
+        <label className="text-base text-bone-300">
           Status
           <select
             className="input"
@@ -53,7 +53,7 @@ export default function Quests() {
             <option value="">All</option>
           </select>
         </label>
-        <label className="text-sm">
+        <label className="text-base text-bone-300">
           Attribute
           <select
             className="input"
@@ -68,10 +68,10 @@ export default function Quests() {
         </label>
       </div>
 
-      {isPending && <p className="text-slate-400">Loading…</p>}
+      {isPending && <p className="text-bone-500">Loading…</p>}
       <ErrorMessage error={error} />
-      {quests?.length === 0 && <p className="text-sm text-slate-400">No quests here yet.</p>}
-      <ul className="space-y-2">
+      {quests?.length === 0 && <p className="text-sm text-bone-500">No quests here yet.</p>}
+      <ul className="stagger space-y-2">
         {quests?.map((quest) => (
           <QuestItem key={quest.id} quest={quest} onEdit={startEditing} />
         ))}

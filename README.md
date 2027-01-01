@@ -65,4 +65,4 @@ A free service sleeps after 15 idle minutes and takes about a minute to wake.
 
 Working: accounts, quests with optional due dates and daily or weekly repeats, XP and levels, five attributes, XP history, dashboard, settings, daily streaks, achievements with unlock notifications.
 
-Not built yet: richer level-up animations, password reset, account deletion, error monitoring.
+Not built yet: password reset, account deletion, error monitoring.

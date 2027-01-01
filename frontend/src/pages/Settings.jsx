@@ -17,8 +17,8 @@ export default function Settings() {
 
   return (
     <form onSubmit={handleSubmit} className="card max-w-md space-y-3">
-      <h2 className="text-lg font-semibold">Settings</h2>
-      <label className="block text-sm">
+      <h2 className="title">Settings</h2>
+      <label className="block text-base text-bone-300">
         Username
         <input
           className="input"
@@ -29,7 +29,7 @@ export default function Settings() {
           onChange={(e) => setForm({ ...form, username: e.target.value })}
         />
       </label>
-      <label className="block text-sm">
+      <label className="block text-base text-bone-300">
         Time zone
         <select className="input" value={form.timeZone} onChange={(e) => setForm({ ...form, timeZone: e.target.value })}>
           {zones.map((zone) => (
@@ -38,7 +38,7 @@ export default function Settings() {
         </select>
       </label>
       <ErrorMessage error={save.error} />
-      {save.isSuccess && <p className="text-sm text-emerald-400">Saved.</p>}
+      {save.isSuccess && <p className="text-blood-300">Saved.</p>}
       <button type="submit" className="btn" disabled={save.isPending}>
         Save
       </button>

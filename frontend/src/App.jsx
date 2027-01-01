@@ -12,7 +12,7 @@ import Settings from './pages/Settings.jsx';
 
 export default function App() {
   const { data: user, error, isPending } = useMe();
-  if (isPending) return <p className="p-6 text-slate-400">Loading…</p>;
+  if (isPending) return <p className="p-6 text-bone-500">Loading…</p>;
   if (error) {
     return (
       <div className="p-6">

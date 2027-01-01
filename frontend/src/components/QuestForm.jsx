@@ -31,17 +31,17 @@ export default function QuestForm({ quest, onSubmit, onCancel, pending, error })
 
   return (
     <form onSubmit={handleSubmit} className="card space-y-3">
-      <h2 className="text-lg font-semibold">{quest ? 'Edit quest' : 'New quest'}</h2>
-      <label className="block text-sm">
+      <h2 className="title">{quest ? 'Edit quest' : 'New quest'}</h2>
+      <label className="block text-base text-bone-300">
         Title
         <input {...field('title')} required maxLength={120} />
       </label>
-      <label className="block text-sm">
+      <label className="block text-base text-bone-300">
         Description
         <textarea {...field('description')} maxLength={1000} rows={2} />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Difficulty
           <select {...field('difficulty')}>
             {Object.entries(XP_BY_DIFFICULTY).map(([value, xp]) => (
@@ -51,7 +51,7 @@ export default function QuestForm({ quest, onSubmit, onCancel, pending, error })
             ))}
           </select>
         </label>
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Attribute
           <select {...field('attribute')}>
             {ATTRIBUTES.map((name) => (
@@ -59,11 +59,11 @@ export default function QuestForm({ quest, onSubmit, onCancel, pending, error })
             ))}
           </select>
         </label>
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Due date (optional)
           <input type="date" {...field('dueDate')} />
         </label>
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Repeat
           <select {...field('recurrence')}>
             <option value="none">Never</option>

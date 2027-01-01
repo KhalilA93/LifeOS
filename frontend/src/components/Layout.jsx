@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router';
+import { NavLink, Outlet, useLocation } from 'react-router';
 import { api } from '../api/client.js';
 import { useSessionMutation } from '../api/hooks.js';
 
@@ -13,19 +13,19 @@ const LINKS = [
 export default function Layout() {
   const logout = useSessionMutation(() => api('/auth/logout', { method: 'POST' }));
 
+  const { pathname } = useLocation();
+
   return (
     <div className="mx-auto max-w-4xl px-4 pb-10">
-      <header className="flex flex-wrap items-center justify-between gap-3 py-4">
-        <span className="text-xl font-bold text-indigo-400">LifeOS</span>
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-blood-800 py-4">
+        <span className="logo text-4xl">LifeOS</span>
         <nav className="flex flex-wrap items-center gap-1">
           {LINKS.map(([to, label]) => (
             <NavLink
               key={to}
               to={to}
               end
-              className={({ isActive }) =>
-                `rounded-lg px-3 py-1.5 text-sm ${isActive ? 'bg-slate-800 text-white' : 'text-slate-400 hover:text-white'}`
-              }
+              className="nav-link"
             >
               {label}
             </NavLink>
@@ -35,7 +35,8 @@ export default function Layout() {
           </button>
         </nav>
       </header>
-      <main className="space-y-4">
+      {/* Keyed by page, so each one animates in. */}
+      <main key={pathname} className="enter space-y-4">
         <Outlet />
       </main>
     </div>

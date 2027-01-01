@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { api } from '../api/client.js';
 import { useSessionMutation } from '../api/hooks.js';
+import Embers from '../components/Embers.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 
 export default function AuthPage({ mode }) {
@@ -23,22 +24,25 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <main className="mx-auto max-w-sm px-4 py-12">
-      <h1 className="text-center text-3xl font-bold text-indigo-400">LifeOS</h1>
-      <p className="mb-6 text-center text-sm text-slate-400">Level up your real life.</p>
+    <main className="enter mx-auto max-w-sm px-4 py-12">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <Embers />
+      </div>
+      <h1 className="logo text-center text-7xl">LifeOS</h1>
+      <p className="mt-2 mb-6 text-center font-display text-sm tracking-[0.3em] text-bone-500 uppercase">Level up your real life.</p>
       <form onSubmit={handleSubmit} className="card space-y-3">
-        <h2 className="text-lg font-semibold">{registering ? 'Create account' : 'Log in'}</h2>
+        <h2 className="title">{registering ? 'Create account' : 'Log in'}</h2>
         {registering && (
-          <label className="block text-sm">
+          <label className="block text-base text-bone-300">
             Username
             <input {...field('username')} minLength={2} maxLength={30} autoComplete="username" />
           </label>
         )}
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Email
           <input type="email" {...field('email')} autoComplete="email" />
         </label>
-        <label className="block text-sm">
+        <label className="block text-base text-bone-300">
           Password
           <input
             type="password"
@@ -51,9 +55,9 @@ export default function AuthPage({ mode }) {
         <button type="submit" className="btn w-full" disabled={submit.isPending}>
           {registering ? 'Create account' : 'Log in'}
         </button>
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-base text-bone-500">
           {registering ? 'Already have an account? ' : 'New here? '}
-          <Link className="text-indigo-300 underline" to={registering ? '/login' : '/register'}>
+          <Link className="link" to={registering ? '/login' : '/register'}>
             {registering ? 'Log in' : 'Create an account'}
           </Link>
         </p>

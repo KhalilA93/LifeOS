@@ -1,29 +1,350 @@
 @import 'tailwindcss';
 
-@layer components {
-  .card {
-    @apply rounded-xl border border-slate-800 bg-slate-900 p-4;
+@theme {
+  --font-sans: 'EB Garamond', Georgia, serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-gothic: 'Grenze Gotisch', 'Cinzel', serif;
+
+  --color-ink-950: #08060a;
+  --color-ink-900: #120c12;
+  --color-ink-800: #1e141b;
+  --color-ink-700: #38232d;
+  --color-bone-100: #f1e8dd;
+  --color-bone-300: #cfc2b6;
+  --color-bone-500: #a0908c;
+  --color-blood-300: #ff6673;
+  --color-blood-500: #f0142f;
+  --color-blood-600: #b50d25;
+  --color-blood-800: #5f0916;
+  --color-blood-950: #22050b;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
   }
-  .input {
-    @apply mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-indigo-400 focus:outline-none;
+  body {
+    @apply bg-ink-950 font-sans text-lg leading-snug text-bone-100;
+    min-height: 100vh;
   }
-  .btn {
-    @apply cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50;
+  /* A red glow from above and a faint lattice of pointed arches. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgb(181 13 37 / 0.28), transparent 70%),
+      radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / 0.75)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96'%3E%3Cpath d='M0 96V48Q4 14 28 0Q52 14 56 48V96M28 96V48Q24 14 0 0M28 48Q32 14 56 0' fill='none' stroke='%23b50d25' stroke-opacity='.09'/%3E%3C/svg%3E");
   }
-  .btn-quiet {
-    @apply cursor-pointer rounded-lg border border-slate-700 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-800 disabled:opacity-50;
+  h1,
+  h2 {
+    @apply font-display tracking-wide;
+  }
+  ::selection {
+    background: var(--color-blood-600);
+    color: var(--color-bone-100);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blood-300);
+    outline-offset: 2px;
   }
 }
 
-@keyframes toast-in {
+@layer components {
+  .card {
+    @apply relative border border-ink-700 p-4;
+    background: linear-gradient(170deg, var(--color-ink-800), var(--color-ink-900) 55%);
+    box-shadow:
+      inset 0 0 0 3px var(--color-ink-950),
+      inset 0 0 0 4px rgb(181 13 37 / 0.22),
+      0 10px 30px rgb(0 0 0 / 0.6);
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  /* Red corner brackets. */
+  .card::before,
+  .card::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--color-blood-500);
+    pointer-events: none;
+  }
+  .card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+  }
+  .card::after {
+    right: -1px;
+    bottom: -1px;
+    border-width: 0 2px 2px 0;
+  }
+  .card-glow {
+    @apply border-blood-600;
+    box-shadow:
+      inset 0 0 0 3px var(--color-ink-950),
+      inset 0 0 0 4px rgb(240 20 47 / 0.45),
+      0 0 24px rgb(240 20 47 / 0.25);
+  }
+  .title {
+    @apply flex items-center gap-3 text-xl font-semibold text-bone-100;
+  }
+  .title::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, var(--color-blood-600), transparent);
+  }
+  .input {
+    @apply mt-1 w-full border border-ink-700 bg-ink-950 px-3 py-2 text-bone-100 transition focus:border-blood-500 focus:outline-none;
+  }
+  .input:focus {
+    box-shadow: 0 0 14px rgb(240 20 47 / 0.35);
+  }
+  .btn,
+  .btn-quiet {
+    @apply relative cursor-pointer overflow-hidden border font-display font-semibold tracking-wider uppercase transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn {
+    @apply border-blood-500 px-4 py-2 text-sm text-white;
+    background: linear-gradient(180deg, var(--color-blood-600), var(--color-blood-800));
+  }
+  .btn:not(:disabled):hover {
+    box-shadow: 0 0 20px rgb(240 20 47 / 0.6);
+  }
+  .btn:not(:disabled):active,
+  .btn-quiet:not(:disabled):active {
+    transform: scale(0.96);
+  }
+  .btn-quiet {
+    @apply border-ink-700 px-3 py-1.5 text-xs text-bone-300 hover:border-blood-500 hover:text-white;
+  }
+  .link {
+    @apply text-blood-300 underline decoration-blood-600 underline-offset-4 hover:text-bone-100;
+  }
+  .logo {
+    @apply font-gothic font-bold text-blood-500;
+    text-shadow: 0 0 18px rgb(240 20 47 / 0.65);
+  }
+  .nav-link {
+    @apply relative px-2.5 py-1.5 font-display text-xs font-semibold tracking-wider text-bone-500 uppercase transition-colors hover:text-bone-100;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.6rem 0;
+    height: 2px;
+    background: var(--color-blood-500);
+    box-shadow: 0 0 10px var(--color-blood-500);
+    transform: scaleX(0);
+    transition: transform 0.25s ease-out;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    transform: scaleX(1);
+  }
+  .nav-link.active {
+    @apply text-bone-100;
+  }
+  .xp-track {
+    @apply mt-1 h-3 overflow-hidden border border-ink-700 bg-ink-950 p-px;
+  }
+  .xp-fill {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--color-blood-800), var(--color-blood-500) 80%, var(--color-blood-300));
+    box-shadow: 0 0 12px rgb(240 20 47 / 0.8);
+    transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .toast {
+    @apply border border-ink-700 border-l-4 border-l-blood-500 bg-ink-900 px-4 py-3 shadow-2xl;
+  }
+  .toast-rare {
+    @apply border-blood-500 font-display text-base font-semibold;
+    background: linear-gradient(120deg, var(--color-blood-950), var(--color-ink-900));
+    box-shadow: 0 0 28px rgb(240 20 47 / 0.45);
+  }
+  .level-up {
+    @apply fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden text-center;
+    background: radial-gradient(circle, rgb(95 9 22 / 0.92), rgb(8 6 10 / 0.96) 70%);
+  }
+  .ring {
+    position: absolute;
+    width: 18rem;
+    height: 18rem;
+    border: 2px solid var(--color-blood-500);
+    border-radius: 50%;
+    box-shadow:
+      0 0 30px var(--color-blood-500),
+      inset 0 0 30px var(--color-blood-600);
+    opacity: 0.35;
+  }
+  .ember {
+    position: absolute;
+    bottom: -12px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-blood-300);
+    box-shadow: 0 0 10px 3px var(--color-blood-500);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .blood-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    box-shadow: inset 0 0 120px 30px rgb(240 20 47 / 0.55);
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(14px);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+}
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  60%,
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes flash {
+  20% {
+    opacity: 1;
+  }
+}
+@keyframes ember {
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drift), -85vh);
+  }
+}
+@keyframes shockwave {
+  from {
+    opacity: 1;
+    transform: scale(0.1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.5);
+  }
+}
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: scale(2.6);
+    filter: blur(12px);
+  }
+}
+@keyframes smoulder {
+  50% {
+    text-shadow:
+      0 0 30px rgb(240 20 47 / 0.95),
+      0 0 60px rgb(181 13 37 / 0.6);
+  }
+}
+@keyframes strike {
+  from {
+    text-decoration-color: transparent;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .enter > * {
+    animation: rise 0.45s ease-out backwards;
+  }
+  .enter > :nth-child(2),
+  .stagger > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .enter > :nth-child(3),
+  .stagger > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .enter > :nth-child(4),
+  .stagger > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .enter > :nth-child(n + 5),
+  .stagger > :nth-child(n + 5) {
+    animation-delay: 0.24s;
+  }
+  .stagger > * {
+    animation: rise 0.4s ease-out backwards;
+  }
+  .card:hover {
+    border-color: var(--color-blood-800);
+  }
+  .card-glow:hover {
+    border-color: var(--color-blood-500);
+  }
+  .btn:not(:disabled):hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.3) 50%, transparent 70%);
+    animation: sheen 0.9s ease-out;
+    transform: translateX(100%);
+  }
+  .logo {
+    animation: smoulder 4s ease-in-out infinite;
+  }
+  .xp-fill {
+    animation: fill 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    animation: sheen 3.5s ease-in-out infinite;
+  }
   .toast {
-    animation: toast-in 0.3s ease-out;
+    animation: slide-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+  }
+  .blood-flash {
+    animation: flash 0.9s ease-out;
+  }
+  .ember {
+    animation: ember 3s ease-out infinite;
+  }
+  .level-up {
+    animation: rise 0.25s ease-out;
+  }
+  .ring {
+    animation: shockwave 1.6s ease-out infinite;
+  }
+  .slam {
+    animation: slam 0.6s cubic-bezier(0.2, 1.2, 0.3, 1) backwards;
+  }
+  .struck {
+    animation: strike 0.8s ease-out 0.2s backwards;
   }
 }
