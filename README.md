@@ -55,7 +55,9 @@ Set these environment variables in Render:
 
 Then add the service's outbound address ranges (**Connect > Outbound** in Render) under Network Access in Atlas. `.node-version` sets the Node version.
 
-In production, login and registration are rate limited per client address.
+In production, login and registration are rate limited per visitor. The visitor's address comes from Cloudflare, which Render uses; on another host, change `backend/src/middleware/rateLimit.js`.
+
+Pushing to `master` redeploys the app if auto-deploy is on.
 
 A free service sleeps after 15 idle minutes and takes about a minute to wake.
 
@@ -63,4 +65,4 @@ A free service sleeps after 15 idle minutes and takes about a minute to wake.
 
 Working: accounts, quests with optional due dates and daily or weekly repeats, XP and levels, five attributes, XP history, dashboard, settings, daily streaks, achievements with unlock notifications.
 
-Not built yet: richer level-up animations, password reset, account deletion.
+Not built yet: richer level-up animations, password reset, account deletion, error monitoring.

@@ -13,7 +13,19 @@ await mongoose.connect(uri);
 // The unique indexes must exist before requests arrive.
 await Promise.all(Object.values(mongoose.models).map((model) => model.init()));
 
-app.listen(port, (error) => {
+const server = app.listen(port, (error) => {
   if (error) throw error;
   console.log(`LifeOS API listening on http://localhost:${port}`);
 });
+
+// The host sends SIGTERM when it replaces or stops the service.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.once(signal, () => {
+    // Give requests in progress a moment to finish, but never hang.
+    setTimeout(() => process.exit(1), 10_000).unref();
+    server.close(async () => {
+      await mongoose.disconnect();
+      process.exit(0);
+    });
+  });
+}
